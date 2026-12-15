@@ -1,0 +1,33 @@
+import json
+
+def salvar_txt(nome_arquivo: str, texto: str):
+    with open(nome_arquivo, "a", encoding="utf-8") as f:
+        f.write(texto + "\n")
+
+def salvar_json(nome_arquivo: str, dados: list):
+    with open(nome_arquivo, "w", encoding="utf-8") as f:
+        json.dump(dados, f, indent=4, ensure_ascii=False)
+
+def ler_json(nome_arquivo: str) -> list:
+    with open(nome_arquivo, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def main():
+    # Manipulação TXT
+    salvar_txt("log.txt", "Sistema iniciado com sucesso.")
+    salvar_txt("log.txt", "Operação de teste concluída.")
+
+    # Manipulação JSON
+    usuarios = [
+        {"id": 1, "nome": "Ana", "ativo": True},
+        {"id": 2, "nome": "Carlos", "ativo": False}
+    ]
+    salvar_json("usuarios.json", usuarios)
+    
+    dados_lidos = ler_json("usuarios.json")
+    print("Conteúdo lido do JSON:")
+    for u in dados_lidos:
+        print(u)
+
+if __name__ == "__main__":
+    main()

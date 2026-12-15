@@ -1,0 +1,23 @@
+def main():
+    # Dicionário: Estoque de produtos
+    estoque = {
+        "Teclado": {"preco": 150.00, "qtd": 10},
+        "Mouse": {"preco": 80.00, "qtd": 25},
+        "Monitor": {"preco": 950.00, "qtd": 5}
+    }
+
+    print("--- Estoque Atual ---")
+    for produto, info in estoque.items():
+        print(f"{produto}: R$ {info['preco']:.2f} | Qtd: {info['qtd']}")
+
+    # Conjuntos: Comparação de linguagens conhecidas
+    dev_a = {"Python", "JavaScript", "SQL", "Git"}
+    dev_b = {"Java", "Python", "C#", "SQL"}
+
+    print("\n--- Análise de Competências (Sets) ---")
+    print(f"Em comum: {dev_a.intersection(dev_b)}")
+    print(f"Apenas Dev A sabe: {dev_a.difference(dev_b)}")
+    print(f"Todas as tecnologias: {dev_a.union(dev_b)}")
+
+if __name__ == "__main__":
+    main()
