@@ -1,0 +1,22 @@
+def main():
+    matriz = []
+    soma_diagonal = 0
+
+    print("Preencha uma matriz 3x3:")
+    for i in range(3):
+        linha = []
+        for j in range(3):
+            valor = int(input(f"Elemento [{i}][{j}]: "))
+            linha.append(valor)
+            if i == j:
+                soma_diagonal += valor
+        matriz.append(linha)
+
+    print("\n--- Matriz Formatada ---")
+    for linha in matriz:
+        print(" ".join(f"{val:4d}" for val in linha))
+
+    print(f"\nSoma da diagonal principal: {soma_diagonal}")
+
+if __name__ == "__main__":
+    main()
